@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="https://iframe.chat/scripts/main.min.js"></script>
+    <script data-goatcounter="https://troyy.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
     <style>
       #chattable {
         width: 100%;
@@ -104,6 +106,13 @@
         background-color: lightgrey;
         outline: none;
         opacity: 0.85;
+      }
+
+      form button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        filter: none;
+        transform: none;
       }
     </style>
   </head>
@@ -223,7 +232,7 @@
               <label for="message">message:</label>
               <input id="message" type="text" placeholder="your message!" maxlength="300">
             </div>
-            <button id="send-button">send</button>
+            <button id="send-button" disabled>send</button>
           </form>
         </div>
       </div>
