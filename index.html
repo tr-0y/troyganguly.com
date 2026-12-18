@@ -170,6 +170,10 @@
           </div>
 
           <hr>
+          <p>i finished subahibi so i had a little motivation to update the site. idrk what i was really thinking with the guestbook so i deleted it lol</p>
+          <small>15 Dec 2026</small>
+
+          <hr>
           <p>nothing nothing nothing new because im lazy and i haven't been doing anything in general lately—i anticipate that there will soon be a period where i regain my motivation and work on the website for another few days. today is not the day</p>
           <small>4 Dec 2026</small>
 
@@ -219,25 +223,11 @@
             <p>this is my site where i dump whatever i want into it. i like computers, tv shows, games, anime, movies, and whatever other stuff i probably forgot to mention</p>
           </div>
         </div>
-
         <div class="card">
           <div class="card-header">
-            <h2>guestbook</h2>
+            <h2>empty card</h2>
           </div>
-          <iframe src="https://iframe.chat/embed?chat=15440185" id="chattable"></iframe>
-          <small>if it doesn't load—your network might be blocking it. try use a vpn or different wi-fi</small>
-          
-          <form>
-            <div>
-              <label for="name">name:</label>
-              <input id="name" type="text" placeholder="your name..." maxlength="30">
-            </div>
-            <div>
-              <label for="message">message:</label>
-              <input id="message" type="text" placeholder="your message!" maxlength="300">
-            </div>
-            <button id="send-button" disabled>send</button>
-          </form>
+          <p>idk, give me some ideas what to put here</p>
         </div>
       </div>
 
@@ -246,8 +236,8 @@
           <div class="card-header">
             <h2>currently i am:</h2>
           </div>
-          <p>PLAYING WONDERFUL EVERYDAY</p>
-          <img src="assets/subahibi.jpg" alt="poster of Wonderful Everyday">
+          <p>PLAYING STEINS;GATE</p>
+          <img src="assets/steinsgate.jpg" alt="poster of Steins;Gate">
         </div>
 
         <div class="card">
@@ -271,72 +261,5 @@
         </div>
       </div>
     </main>
-
-    <script>
-      const sendButton = document.getElementById("send-button");
-
-      sendButton.disabled = true;
-
-      chattable.on("load", () => {
-        sendButton.disabled = false;
-      });
-
-      const form = document.querySelector("form");
-      const nameInput = document.getElementById("name");
-      const message = document.getElementById("message");
-
-      let savedName = localStorage.getItem("guestbook_username");
-      let lastSent = 0;
-      let lastMessage = "";
-
-      if (savedName) {
-        nameInput.value = savedName;
-        nameInput.readOnly = true;
-      }
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const userMessage = message.value.trim();
-        const userName = savedName || nameInput.value.trim();
-
-        if (!userMessage || !userName) return;
-
-        if (userName.length > 30 ) {
-          alert("your name is too long!");
-          return;
-        }
-
-        if (userMessage.length > 300) {
-          alert("your message is too long!");
-          return;
-        }
-
-        if (Date.now() - lastSent < 5000) {
-          alert("wait a few seconds before sending again!");
-          return;
-        }
-
-        if (userMessage.toLowerCase() === lastMessage.toLowerCase()) {
-          alert("don't send the same message twice!");
-          return;
-        }
-
-        chattable.sendMessage(userMessage, userName);
-
-        if (!savedName) {
-          savedName = userName;
-          localStorage.setItem("guestbook_username", savedName);
-          nameInput.value = savedName;
-          nameInput.readOnly = true;
-        }
-
-        lastSent = Date.now();
-        lastMessage = userMessage;
-
-        message.value = "";
-        message.focus();
-      });
-    </script>
   </body>
 </html>
